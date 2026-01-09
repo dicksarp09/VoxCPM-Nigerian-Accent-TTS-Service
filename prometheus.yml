@@ -1,0 +1,34 @@
+# Prometheus configuration for VoxCPM TTS Service
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'voxcpm-tts-monitor'
+
+# Alerting configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# Load rules once and periodically evaluate them
+rule_files:
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # VoxCPM TTS Service
+  - job_name: 'voxcpm-tts'
+    scrape_interval: 10s
+    scrape_timeout: 10s
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['your-app-name--voxcpm-tts-service.modal.run']
+        labels:
+          service: 'voxcpm-tts'
+          environment: 'production'
