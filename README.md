@@ -61,7 +61,7 @@ modal deploy app.py
 
 After deployment, Modal will show your URL like:
 ```
-https://voicebreeze--voxcpm-tts-service-fastapi-app.modal.run
+https://user--voxcpm-tts-service-fastapi-app.modal.run
 ```
 
 ### 4. Test the Service
@@ -413,7 +413,7 @@ modal deploy app.py
 ```python
 import requests
 
-url = "https://voicebreeze--voxcpm-tts-service-fastapi-app.modal.run/tts/generate"
+url = "https://user--voxcpm-tts-service-fastapi-app.modal.run/tts/generate"
 payload = {
     "text": "Hello from Python!",
     "cfg_value": 2.0,
